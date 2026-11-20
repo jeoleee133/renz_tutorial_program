@@ -1,24 +1,23 @@
-from traceback import print_tb
-
-print("======= PRELIMS TO FINALS LESSON TUTORIAL =======")
-print("[1] PRELIMS LESSON TUTORIAL")
-print("[2] MIDTERMS LESSON TUTORIAL")
-print("[3] FINALS LESSON TUTORIAL")
-print("[4] EXIT")
-
+print("|======= PRELIMS TO FINALS LESSON TUTORIAL ======|")
+print("| [1] PRELIMS LESSON TUTORIAL                    |")
+print("| [2] MIDTERMS LESSON TUTORIAL                   |")
+print("| [3] FINALS LESSON TUTORIAL                     |")
+print("| [4] EXIT                                       |")
+print("|================================================|")
 while True:
 
     try:
         menu = int(input("\nEnter your choice: "))
 
         if menu == 1:
-            print("\n======= PRELIMS LESSON TUTORIAL =======")
-            print("[1] INTRODUCING IN PROGRAMMING")
-            print("[2] PYTHON BASIC SYNTAX")
-            print("[3] BASIC DATA TYPES IN PYTHON")
-            print("[4] ARITHMETIC OPERATORS AND EXPRESSIONS")
-            print("[5] BASIC INPUT AND OUTPUT IN PYTHON")
-            print("[6] BACK TO MAIN MENU")
+            print("\n|======= PRELIMS LESSON TUTORIAL =========|")
+            print("|[1] INTRODUCING IN PROGRAMMING           |")
+            print("|[2] PYTHON BASIC SYNTAX                  |")
+            print("|[3] BASIC DATA TYPES IN PYTHON           |")
+            print("|[4] ARITHMETIC OPERATORS AND EXPRESSIONS |")
+            print("|[5] BASIC INPUT AND OUTPUT IN PYTHON     |")
+            print("|[6] BACK TO MAIN MENU                    |")
+            print("|=========================================|")
 
             lesson = int(input("\nEnter your lesson: "))
 
@@ -140,16 +139,16 @@ while True:
                 print("WHAT ARE ARITHMETIC OPERATORS?")
                 print("-Arithmetic operators are symbols used to perform mathematical calculations on numbers."
                       "They work the same way as the operators used in everyday mathematics.\n")
-                print("===========================================================")
-                print("OPERATOR    |      DESCRIPTION       |    EXAMPLE  | RESULT")
-                print("   +        |      ADDITION          |    5 + 3    | 8     ")
-                print("   -        |      SUBTRACTION       |    10 - 4   | 6     ")
-                print("   *        |      MULTIPLICATION    |    7 * 2    | 14    ")
-                print("   /        |      DIVISION (float)  |    15 / 3   | 5.0   ")
-                print("  //        |      FLOOR DIVISION    |    17 // 3  | 5     ")
-                print("   %        |      MODULUS           |    10 % 3   | 1     ")
-                print("  **        |      ESPONENT          |    2 ** 2   | 8     ")
-                print("===========================================================")
+                print("|===========================================================|")
+                print("|OPERATOR    |      DESCRIPTION       |    EXAMPLE  | RESULT|")
+                print("|   +        |      ADDITION          |    5 + 3    | 8     |")
+                print("|   -        |      SUBTRACTION       |    10 - 4   | 6     |")
+                print("|   *        |      MULTIPLICATION    |    7 * 2    | 14    |")
+                print("|   /        |      DIVISION (float)  |    15 / 3   | 5.0   |")
+                print("|  //        |      FLOOR DIVISION    |    17 // 3  | 5     |")
+                print("|   %        |      MODULUS           |    10 % 3   | 1     |")
+                print("|  **        |      ESPONENT          |    2 ** 2   | 8     |")
+                print("|===========================================================|")
                 print("\nEXPRESSIONS IN PYTHON")
                 print("-Python follows the order of operations (PEMDAS)")
 
@@ -188,10 +187,16 @@ while True:
         elif menu == 2:
             print("\n======= MIDTERMS LESSON TUTORIAL =======")
             print("[1] CONDITIONAL STATEMENTS IN PYTHON")
+            print("[2] LOGICAL OPERATORS IN PYTHON")
+            print("[3] BACK TO MAIN MENU")
 
-            lesson = int(input("\nEnter your lesson: "))
+            lesson = int(input("\nChoose a lesson: "))
 
             if lesson == 1:
+                print("\n============================================")
+                print("CONDITIONAL STATEMENTS IN PYTHON")
+                print("============================================")
+
                 print("\n============================================")
                 print("CONDITIONAL STATEMENTS IN PYTHON")
                 print("============================================")
@@ -211,10 +216,6 @@ while True:
                 print("The if statement executes a block of code")
                 print("only when its condition is True.")
 
-                print("\nSYNTAX:")
-                print("if condition:")
-                print("    statement")
-
                 print("\nEXAMPLE:")
                 print("age = 18")
                 print("if age >= 18:")
@@ -228,12 +229,6 @@ while True:
                 print("============================================")
                 print("The if-else statement allows a program to choose")
                 print("between two possible actions.")
-
-                print("\nSYNTAX:")
-                print("if condition:")
-                print("    statement")
-                print("else:")
-                print("    statement")
 
                 print("\nEXAMPLE:")
                 print("age = 16")
@@ -251,14 +246,6 @@ while True:
                 print("The if-elif-else statement is used when there")
                 print("are multiple conditions to check.")
 
-                print("\nSYNTAX:")
-                print("if condition:")
-                print("    statement")
-                print("elif condition:")
-                print("    statement")
-                print("else:")
-                print("    statement")
-
                 print("\nEXAMPLE:")
                 print("grade = 85")
                 print("if grade >= 90:")
@@ -271,13 +258,75 @@ while True:
                 print("\nOUTPUT:")
                 print("Passed!")
 
+            elif lesson == 2:
                 print("\n============================================")
-                print("END OF LESSON 1")
+                print("LOGICAL OPERATORS IN PYTHON")
                 print("============================================")
-        elif menu == 2:
-            print("\n======= MIDTERMS LESSON TUTORIAL =======")
-            print("[1] CONDITIONAL STATEMENTS IN PYTHON")
-            print("[2] LOGICAL OPERATORS IN PYTHON")
+
+                print("\nWHAT ARE LOGICAL OPERATORS?")
+                print("Logical operators are used to combine")
+                print("two or more conditions.")
+                print("They return either True or False.")
+
+                print("\nTYPES OF LOGICAL OPERATORS")
+                print("1. AND")
+                print("2. OR")
+                print("3. NOT")
+
+                print("\n============================================")
+                print("1. AND OPERATOR")
+                print("============================================")
+                print("The AND operator returns True only when")
+                print("both conditions are True.")
+
+                print("\nEXAMPLE:")
+                print("age = 20")
+                print("has_id = True")
+                print("print(age >= 18 and has_id == True)")
+
+                print("\nOUTPUT:")
+                print("True")
+
+                print("\n============================================")
+                print("2. OR OPERATOR")
+                print("============================================")
+                print("The OR operator returns True when at least")
+                print("one condition is True.")
+
+                print("\nEXAMPLE:")
+                print("age = 16")
+                print("has_permission = True")
+                print("print(age >= 18 or has_permission == True)")
+
+                print("\nOUTPUT:")
+                print("True")
+
+                print("\n============================================")
+                print("3. NOT OPERATOR")
+                print("============================================")
+                print("The NOT operator reverses the result")
+                print("of a condition.")
+
+                print("\nEXAMPLE:")
+                print("is_raining = False")
+                print("print(not is_raining)")
+
+                print("\nOUTPUT:")
+                print("True")
+
+            elif lesson == 3:
+                print("\nReturning to the main menu...")
+                continue
+
+            else:
+                print("\nInvalid lesson! Please choose from 1 to 3.")
+
+        elif menu == 3:
+            print("\n|======= MIDTERMS LESSON TUTORIAL ======|")
+            print("|[1] CONDITIONAL STATEMENTS IN PYTHON     |")
+            print("|[2] LOGICAL OPERATORS IN PYTHON          |")
+            print("|[3] BACK TO MAIN MENU                    |")
+            print("|=========================================|")
 
             lesson = int(input("\nEnter your lesson: "))
 
@@ -399,68 +448,85 @@ while True:
                 print("\nOUTPUT:")
                 print("True")
 
+            elif lesson == 3:
+                print("\nReturning to the main menu...")
+                continue
+
+            else:
+                print("\nInvalid lesson! Please choose from 1 to 3.")
+
         elif menu == 3:
-            print("\n======= FINALS LESSON TUTORIAL =======")
-            print("\n============================================")
-            print("INTRODUCTION TO ITERATION AND LOOPS")
-            print("============================================")
+            yorn = input("PROCEED? [YES][NO]: ").upper()
 
-            print("\nWHAT IS ITERATION?")
-            print("Iteration is the process of repeating a set of")
-            print("instructions multiple times in a program.")
+            if yorn == 'YES':
 
-            print("\nWHAT ARE LOOPS?")
-            print("Loops are used to execute a block of code repeatedly")
-            print("as long as a condition is met or for a specific number")
-            print("of times.")
+                print("\n|======= FINALS LESSON TUTORIAL =======    |")
+                print("| INTRODUCTION TO ITERATION AND LOOPS        |")
+                print("|============================================|")
 
-            print("\nTYPES OF LOOPS IN PYTHON")
-            print("1. FOR LOOP")
-            print("2. WHILE LOOP")
+                print("\nWHAT IS ITERATION?")
+                print("Iteration is the process of repeating a set of")
+                print("instructions multiple times in a program.")
 
-            print("\n============================================")
-            print("1. FOR LOOP")
-            print("============================================")
-            print("A for loop is used to repeat a block of code")
-            print("for each item in a sequence.")
+                print("\nWHAT ARE LOOPS?")
+                print("Loops are used to execute a block of code repeatedly")
+                print("as long as a condition is met or for a specific number")
+                print("of times.")
 
-            print("\nEXAMPLE:")
-            print("for number in range(1, 6):")
-            print("    print(number)")
+                print("\nTYPES OF LOOPS IN PYTHON")
+                print("1. FOR LOOP")
+                print("2. WHILE LOOP")
 
-            print("\nOUTPUT:")
-            print("1")
-            print("2")
-            print("3")
-            print("4")
-            print("5")
+                print("\n============================================")
+                print("1. FOR LOOP")
+                print("============================================")
+                print("A for loop is used to repeat a block of code")
+                print("for each item in a sequence.")
 
-            print("\n============================================")
-            print("2. WHILE LOOP")
-            print("============================================")
-            print("A while loop repeats a block of code")
-            print("as long as its condition is True.")
+                print("\nEXAMPLE:")
+                print("for number in range(1, 6):")
+                print("    print(number)")
 
-            print("\nEXAMPLE:")
-            print("count = 1")
-            print("while count <= 5:")
-            print("    print(count)")
-            print("    count += 1")
+                print("\nOUTPUT:")
+                print("1")
+                print("2")
+                print("3")
+                print("4")
+                print("5")
 
-            print("\nOUTPUT:")
-            print("1")
-            print("2")
-            print("3")
-            print("4")
-            print("5")
+                print("\n============================================")
+                print("2. WHILE LOOP")
+                print("============================================")
+                print("A while loop repeats a block of code")
+                print("as long as its condition is True.")
 
-        elif menu == 4:
+                print("\nEXAMPLE:")
+                print("count = 1")
+                print("while count <= 5:")
+                print("    print(count)")
+                print("    count += 1")
+
+                print("\nOUTPUT:")
+                print("1")
+                print("2")
+                print("3")
+                print("4")
+                print("5")
+
+            elif yorn == 'NO':
+                print("\nReturning to the main menu...")
+                continue
+
+            else:
+                print("\nInvalid lesson! Please choose from 1 to 3.")
+
+        elif menu == 5:
             print("\nTHANK YOU FOR USING THIS PROGRAM!")
             print("HAVE A NICE DAY!")
             break
 
         else:
-            print("\nInvalid choice! Please choose from 1 to 4.")
+            print("\nInvalid choice!")
 
     except ValueError:
         print("\nINVALID INPUT! PLEASE ENTER A NUMBER.")
