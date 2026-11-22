@@ -1,0 +1,604 @@
+
+def display_main_menu():
+    print("\n======= PRELIMS TO FINALS LESSON TUTORIAL =======")
+    print("1. PRELIMS LESSON TUTORIAL")
+    print("2. MIDTERMS LESSON TUTORIAL")
+    print("3. FINALS LESSON TUTORIAL")
+    print("4. EXIT")
+
+
+def get_number(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+
+def display_lesson_menu(title, topics):
+    print("\n=======", title, "LESSON TUTORIAL =======")
+    for number, topic in enumerate(topics, start=1):
+        print(str(number) + ".", topic)
+    print(str(len(topics) + 1) + ". Quiz")
+    print("0. Return to Main Menu")
+
+
+def show_result(score, total):
+    print("\n======= QUIZ RESULT =======")
+    print("Your Score:", score, "/", total)
+
+    percentage = (score / total) * 100
+
+    print("Percentage:", round(percentage, 2), "%")
+
+    if score == total:
+        print("Perfect Score! Excellent!")
+    elif percentage >= 75:
+        print("Very Good! Keep it up!")
+    elif percentage >= 50:
+        print("Good job! Continue practicing!")
+    else:
+        print("Review your lessons and try again!")
+
+
+def quiz(questions):
+    score = 0
+
+    print("\n======= QUIZ =======")
+    print("Choose the correct letter: A, B, C, or D.")
+
+    for question, choices, answer in questions:
+        print("\n" + question)
+
+        for choice in choices:
+            print(choice)
+
+        while True:
+            user_answer = input("Your answer: ").upper().strip()
+
+            if user_answer in ["A", "B", "C", "D"]:
+                break
+
+            print("Invalid answer! Enter A, B, C, or D.")
+
+        if user_answer == answer:
+            print("Correct!")
+            score += 1
+        else:
+            print("Wrong! The correct answer is", answer)
+
+    show_result(score, len(questions))
+
+
+# ================= PRELIMS LESSONS =================
+
+def prelims_lessons():
+    topics = [
+        "Introduction to Programming",
+        "Basic Python Syntax",
+        "Variables and Data Types",
+        "Arithmetic Operators",
+        "Basic Input and Output"
+    ]
+
+    display_lesson_menu("PRELIMS", topics)
+
+    lesson = get_number("\nChoose a topic: ")
+
+    if lesson == 1:
+        print("\n============================================")
+        print("======= INTRODUCING IN PROGRAMMING =========")
+        print("============================================")
+        print("\nWHAT IS PROGRAMMING?")
+        print("A programming language is a special language that")
+        print("computers understand and use to perform tasks.")
+
+        print("\n============================================")
+        print("COMMON PROGRAMMING LANGUAGES")
+        print("============================================")
+        print("PYTHON - Easy to learn and read.")
+        print("C/C++ - High performance and efficient.")
+        print("PHP - Used for web development.")
+        print("JAVA - Platform-independent and widely used.")
+        print("JavaScript - The language of the web.")
+        print("RUBY - Known for simplicity and productivity.")
+
+        print("\nPYTHON IS A WIDELY-USED PROGRAMMING LANGUAGE")
+        print("THAT WAS CREATED BY GUIDO VAN ROSSUM IN 1991.")
+
+    elif lesson == 2:
+        print("\n=====================================")
+        print("======= PYTHON BASIC SYNTAX =========")
+        print("=====================================")
+        print("\nSYNTAX REFERS TO THE SET OF RULES THAT TELLS US HOW TO")
+        print("CORRECTLY WRITE A PROGRAM IN PYTHON.")
+
+        print("\n============================================")
+        print("! PYTHON IS CASE-SENSITIVE !")
+        print("============================================")
+
+        print("\n-- CORRECT --")
+        print("name = 'John'")
+        print("print(name)   <--> Print the value of name")
+
+        print("\n-- WRONG --")
+        print("name = 'John'")
+        print("print(Name)   <--> Error! Name is not the same as name")
+
+        print("\n============================================")
+        print("! INDENTATION !")
+        print("============================================")
+
+        print("\n-- CORRECT --")
+        print("age = 18       <--> Assign value to variable")
+        print("if age >= 18:  <--> Check condition")
+        print("    print('Adult') <--> Display the result")
+
+        print("\n-- WRONG --")
+        print("age = 18")
+        print("if age >= 18:")
+        print("print('Adult') <--> Not indented (outside the block)")
+
+    elif lesson == 3:
+        print("\n============================================")
+        print("======= BASIC DATA TYPES IN PYTHON =========")
+        print("============================================")
+        print("\nVARIABLES, CONSTANTS, AND DATA TYPES IN PYTHON")
+
+        print("\nWHAT IS A VARIABLE?")
+        print("- A variable is a named storage location used to keep")
+        print("  data in a program. The value of a variable can change")
+        print("  while the program is running.")
+
+        print("\nEXAMPLES: a, b, c, age, name")
+
+        print("\n============================================")
+        print("! VARIABLE NAMING RULES !")
+        print("============================================")
+
+        print("- A variable name must start with a letter")
+        print("  or an underscore (_) character.")
+        print("EXAMPLE: age = 20, _value = 20, total = 20")
+
+        print("\n- A variable name cannot start with a number.")
+
+        print("\n============================================")
+        print("VARIABLE NAMING RULES:")
+        print("Variable names are case-sensitive.")
+        print("(age and AGE are two different variables.)")
+
+        print("\n[GOOD] abc / ABC / ab23 / _abc")
+        print("[BAD]  1bc / #abc / var.12 / ab cd / @value")
+
+        print("\n============================================")
+        print("ASSIGNING VALUES TO VARIABLES")
+        print("============================================")
+
+        print("In programming, we store data in variables.")
+        print("We assign a value to a variable using the")
+        print("= (assignment operator).")
+
+        print("\n============================================")
+        print("first_name = 'John'")
+
+        print("\n============================================")
+        print("first_name   --> VARIABLE NAME")
+        print("'John'       --> VALUE")
+
+        print("\nEXAMPLE OUTPUT:")
+        print("school = 'Clark College'")
+        print("print(school)")
+
+        print("\n================")
+        print("OUTPUT:")
+        print("Clark College")
+
+        print("\nBasic Data Types:")
+        print("String - Text")
+        print("Integer - Whole numbers")
+        print("Float - Decimal numbers")
+        print("Boolean - True or False")
+
+    elif lesson == 4:
+        print("\n============================================")
+        print("ARITHMETIC OPERATORS AND EXPRESSIONS")
+        print("============================================\n")
+        print("WHAT ARE ARITHMETIC OPERATORS?")
+        print("-Arithmetic operators are symbols used to perform mathematical calculations on numbers."
+              "They work the same way as the operators used in everyday mathematics.\n")
+        print("|===========================================================|")
+        print("|OPERATOR    |      DESCRIPTION       |    EXAMPLE  | RESULT|")
+        print("|   +        |      ADDITION          |    5 + 3    | 8     |")
+        print("|   -        |      SUBTRACTION       |    10 - 4   | 6     |")
+        print("|   *        |      MULTIPLICATION    |    7 * 2    | 14    |")
+        print("|   /        |      DIVISION (float)  |    15 / 3   | 5.0   |")
+        print("|  //        |      FLOOR DIVISION    |    17 // 3  | 5     |")
+        print("|   %        |      MODULUS           |    10 % 3   | 1     |")
+        print("|  **        |      ESPONENT          |    2 ** 2   | 8     |")
+        print("|===========================================================|")
+        print("\nEXPRESSIONS IN PYTHON")
+        print("-Python follows the order of operations (PEMDAS)")
+
+        print("\nExample:")
+        print("a = 10")
+        print("b = 5")
+        print("print(a + b)")
+        print("Answer: 15")
+
+    elif lesson == 5:
+        print("\n============================================")
+        print("BASIC INPUT AND OUTPUT IN PYTHON")
+        print("============================================")
+        print("ACCEPTING USER INPUT")
+        print("Purpose of input in programming Real-life analogies (e.g., asking for a user's name and responding)\n")
+        print("Using input() function")
+        print("Syntax: variable = input('Prompt message'")
+        print("All input is string type by default")
+        print("============================================")
+        print("FORMATTING OUTPUT")
+        print("Using comma , in print():")
+        print("============================================")
+        print("GETTING USER INPUT AND DISPLAYING OUTPUT\n")
+        print("name = input('Enter your name: '")
+        print("age = input('Enter your age: '")
+        print("print('Name: ', name")
+        print("print('Age: ', age")
+        print("============================================")
+        print("OUTPUT:")
+        print("print('Name: ', name")
+        print("print('Age: ', age")
+
+    elif lesson == 6:
+        prelims_quiz()
+
+    elif lesson == 0:
+        print("Returning to Main Menu...")
+
+    else:
+        print("Wrong Choice!")
+
+
+# ================= PRELIMS QUIZ =================
+
+def prelims_quiz():
+    questions = [
+        ("1. What is Python?",
+         ["A. Programming language", "B. Keyboard",
+          "C. Monitor", "D. Mouse"], "A"),
+
+        ("2. Which function displays output?",
+         ["A. input()", "B. print()", "C. int()", "D. float()"], "B"),
+
+        ("3. Which data type stores whole numbers?",
+         ["A. Float", "B. String", "C. Integer", "D. Boolean"], "C"),
+
+        ("4. What is 10 + 5?",
+         ["A. 15", "B. 5", "C. 50", "D. 105"], "A"),
+
+        ("5. Which function accepts user input?",
+         ["A. print()", "B. input()", "C. sum()", "D. type()"], "B"),
+
+        ("6. Who created Python?",
+         ["A. Bill Gates", "B. Steve Jobs",
+          "C. Guido van Rossum", "D. Mark Zuckerberg"], "C"),
+
+        ("7. Which symbol is used for multiplication?",
+         ["A. +", "B. *", "C. /", "D. %"], "B"),
+
+        ("8. Which data type stores True or False?",
+         ["A. String", "B. Integer",
+          "C. Float", "D. Boolean"], "D"),
+
+        ("9. What is the result of 20 % 6?",
+         ["A. 2", "B. 3", "C. 4", "D. 5"], "A"),
+
+        ("10. Which symbol is used for comments in Python?",
+         ["A. //", "B. #", "C. **", "D. @"], "B")
+    ]
+
+    quiz(questions)
+
+
+# ================= MIDTERMS LESSONS =================
+
+def midterms_lessons():
+    topics = [
+        "Conditional Statements",
+        "Logical Operators"
+    ]
+
+    display_lesson_menu("MIDTERMS", topics)
+
+    lesson = get_number("\nChoose a topic: ")
+
+    if lesson == 1:
+        print("\n============================================")
+        print("CONDITIONAL STATEMENTS IN PYTHON")
+        print("============================================")
+
+        print("\nWHAT ARE CONDITIONAL STATEMENTS?")
+        print("Conditional statements are used to make decisions")
+        print("in a Python program based on certain conditions.")
+
+        print("\nTYPES OF CONDITIONAL STATEMENTS")
+        print("1. if statement")
+        print("2. if-else statement")
+        print("3. if-elif-else statement")
+
+        print("\n============================================")
+        print("1. IF STATEMENT")
+        print("============================================")
+        print("The if statement executes a block of code")
+        print("only when its condition is True.")
+
+        print("\nEXAMPLE:")
+        print("age = 18")
+        print("if age >= 18:")
+        print("    print('You are eligible to vote.')")
+
+        print("\nOUTPUT:")
+        print("You are eligible to vote.")
+
+        print("\n============================================")
+        print("2. IF-ELSE STATEMENT")
+        print("============================================")
+        print("The if-else statement allows a program to choose")
+        print("between two possible actions.")
+
+        print("\nEXAMPLE:")
+        print("age = 16")
+        print("if age >= 18:")
+        print("    print('You are an adult.')")
+        print("else:")
+        print("    print('You are a minor.')")
+
+        print("\nOUTPUT:")
+        print("You are a minor.")
+
+        print("\n============================================")
+        print("3. IF-ELIF-ELSE STATEMENT")
+        print("============================================")
+        print("The if-elif-else statement is used when there")
+        print("are multiple conditions to check.")
+
+        print("\nEXAMPLE:")
+        print("grade = 85")
+        print("if grade >= 90:")
+        print("    print('Excellent!')")
+        print("elif grade >= 75:")
+        print("    print('Passed!')")
+        print("else:")
+        print("    print('Failed.')")
+
+        print("\nOUTPUT:")
+        print("Passed!")
+
+    elif lesson == 2:
+        print("\n============================================")
+        print("LOGICAL OPERATORS IN PYTHON")
+        print("============================================")
+
+        print("\nWHAT ARE LOGICAL OPERATORS?")
+        print("Logical operators are used to combine")
+        print("two or more conditions.")
+        print("They return either True or False.")
+
+        print("\nTYPES OF LOGICAL OPERATORS")
+        print("1. AND")
+        print("2. OR")
+        print("3. NOT")
+
+        print("\n============================================")
+        print("1. AND OPERATOR")
+        print("============================================")
+        print("The AND operator returns True only when")
+        print("both conditions are True.")
+
+        print("\nEXAMPLE:")
+        print("age = 20")
+        print("has_id = True")
+        print("print(age >= 18 and has_id == True)")
+
+        print("\nOUTPUT:")
+        print("True")
+
+        print("\n============================================")
+        print("2. OR OPERATOR")
+        print("============================================")
+        print("The OR operator returns True when at least")
+        print("one condition is True.")
+
+        print("\nEXAMPLE:")
+        print("age = 16")
+        print("has_permission = True")
+        print("print(age >= 18 or has_permission == True)")
+
+        print("\nOUTPUT:")
+        print("True")
+
+        print("\n============================================")
+        print("3. NOT OPERATOR")
+        print("============================================")
+        print("The NOT operator reverses the result")
+        print("of a condition.")
+
+        print("\nEXAMPLE:")
+        print("is_raining = False")
+        print("print(not is_raining)")
+
+        print("\nOUTPUT:")
+        print("True")
+
+    elif lesson == 3:
+        midterms_quiz()
+
+    elif lesson == 0:
+        print("Returning to Main Menu...")
+
+    else:
+        print("Wrong Choice!")
+
+
+# ================= MIDTERMS QUIZ =================
+
+def midterms_quiz():
+    questions = [
+        ("1. What is the purpose of an if statement?",
+         ["A. Repeat code", "B. Store data",
+          "C. Make decisions", "D. Display pictures"], "C"),
+
+        ("2. Which keyword checks another condition?",
+         ["A. elif", "B. loop", "C. repeat", "D. input"], "A"),
+
+        ("3. What does AND require?",
+         ["A. Only one True", "B. Both True",
+          "C. Both False", "D. No conditions"], "B"),
+
+        ("4. What does OR require?",
+         ["A. At least one True", "B. Both False",
+          "C. Both True", "D. A loop"], "A"),
+
+        ("5. What does NOT do?",
+         ["A. Adds values", "B. Repeats a loop",
+          "C. Reverses a Boolean condition",
+          "D. Displays output"], "C"),
+
+        ("6. Which keyword executes when a condition is False?",
+         ["A. if", "B. else", "C. elif", "D. while"], "B"),
+
+        ("7. What is the result of 10 > 5?",
+         ["A. False", "B. 10", "C. True", "D. 5"], "C"),
+
+        ("8. Which operator means equal to?",
+         ["A. =", "B. ==", "C. !=", "D. >"], "B"),
+
+        ("9. Which operator means NOT equal?",
+         ["A. ==", "B. =", "C. !=", "D. <"], "C"),
+
+        ("10. What is the output of this code?\n"
+         "x = 5\nif x > 3:\n    print('Yes')",
+         ["A. No", "B. Yes", "C. Error", "D. 5"], "B")
+    ]
+
+    quiz(questions)
+
+
+# ================= FINALS LESSONS =================
+
+def finals_lessons():
+    topics = [
+        "Introduction to Iteration",
+        "While Loop"
+    ]
+
+    display_lesson_menu("FINALS", topics)
+
+    lesson = get_number("\nChoose a topic: ")
+
+    if lesson == 1:
+        print("\n--- INTRODUCTION TO ITERATION ---")
+        print("Iteration means repeating instructions.")
+        print("Loops avoid writing the same code repeatedly.")
+        print("Python uses loops to repeat tasks.")
+
+    elif lesson == 2:
+        print("\n--- WHILE LOOP ---")
+        print("A while loop repeats while a condition is True.")
+        print("\nExample:")
+        print("number = 1")
+        print("while number <= 5:")
+        print("    print(number)")
+        print("    number = number + 1")
+        print("\nOutput:")
+        print("1")
+        print("2")
+        print("3")
+        print("4")
+        print("5")
+
+    elif lesson == 3:
+        finals_quiz()
+
+    elif lesson == 0:
+        print("Returning to Main Menu...")
+
+    else:
+        print("Wrong Choice!")
+
+
+# ================= FINALS QUIZ =================
+
+def finals_quiz():
+    questions = [
+        ("1. What is iteration?",
+         ["A. Deleting data", "B. Repeating instructions",
+          "C. Printing text", "D. Storing information"], "B"),
+
+        ("2. Which loop repeats while a condition is True?",
+         ["A. if loop", "B. elif loop",
+          "C. while loop", "D. input loop"], "C"),
+
+        ("3. What happens if a while condition never becomes False?",
+         ["A. The loop stops", "B. It may run indefinitely",
+          "C. The program deletes itself", "D. Runs once"], "B"),
+
+        ("4. Which statement increases a variable by 1?",
+         ["A. number = number + 1",
+          "B. number = number - 1",
+          "C. number = 0", "D. print(number)"], "A"),
+
+        ("5. Which keyword starts a while loop?",
+         ["A. if", "B. else", "C. while", "D. for"], "C"),
+
+        ("6. What is the starting value of number?",
+         ["A. 0", "B. 1", "C. 5", "D. 10"], "B"),
+
+        ("7. Which loop is commonly used when the number of repetitions is known?",
+         ["A. for", "B. if", "C. else", "D. input"], "A"),
+
+        ("8. What does break do?",
+         ["A. Starts a loop", "B. Stops a loop",
+          "C. Prints a number", "D. Adds a value"], "B"),
+
+        ("9. What does continue do?",
+         ["A. Ends the program", "B. Stops all loops",
+          "C. Skips to the next iteration", "D. Deletes a variable"], "C"),
+
+        ("10. What is the output?\n"
+         "x = 1\nwhile x <= 3:\n"
+         "    print(x)\n    x += 1",
+         ["A. 1 2 3", "B. 1 2", "C. 3", "D. Infinite loop"], "A")
+    ]
+
+    quiz(questions)
+
+
+# ================= MAIN PROGRAM =================
+
+def main():
+    menu = 0
+
+    while menu != 4:
+
+        display_main_menu()
+        menu = get_number("\nEnter your lesson tutorial: ")
+
+        if menu == 1:
+            prelims_lessons()
+
+        elif menu == 2:
+            midterms_lessons()
+
+        elif menu == 3:
+            finals_lessons()
+
+        elif menu == 4:
+            print("\nThank you for using the Lesson Tutorial!")
+            print("Keep learning Python. Goodbye!")
+
+        else:
+            print("Invalid Choice! Please select 1-4.")
+
+
+# RUN PROGRAM
+main()
