@@ -1,12 +1,15 @@
-print("|======= PRELIMS TO FINALS LESSON TUTORIAL ======|")
-print("| [1] PRELIMS LESSON TUTORIAL                    |")
-print("| [2] MIDTERMS LESSON TUTORIAL                   |")
-print("| [3] FINALS LESSON TUTORIAL                     |")
-print("| [4] EXIT                                       |")
-print("|================================================|")
+
 while True:
 
     try:
+
+        print("|======= PRELIMS TO FINALS LESSON TUTORIAL ======|")
+        print("| [1] PRELIMS LESSON TUTORIAL                    |")
+        print("| [2] MIDTERMS LESSON TUTORIAL                   |")
+        print("| [3] FINALS LESSON TUTORIAL                     |")
+        print("| [4] EXIT                                       |")
+        print("|================================================|")
+
         menu = int(input("\nEnter your choice: "))
 
         if menu == 1:
